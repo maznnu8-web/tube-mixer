@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TUBE MIXER - Separate. Sort. Master.</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&family=Space+Grotesk:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "on-tertiary-fixed": "#3e0022",
+              "on-primary-container": "#798098",
+              "tertiary-fixed-dim": "#ffb0cd",
+              "on-primary-fixed": "#131b2e",
+              "secondary-fixed": "#c4e7ff",
+              "on-error": "#690005",
+              "tertiary-container": "#36001d",
+              "primary": "#bec6e0",
+              "surface-container-highest": "#2a3548",
+              "secondary": "#7bd0ff",
+              "secondary-fixed-dim": "#7bd0ff",
+              "on-surface": "#d8e3fb",
+              "inverse-on-surface": "#263143",
+              "tertiary-fixed": "#ffd9e4",
+              "surface-tint": "#bec6e0",
+              "background": "#081425",
+              "on-surface-variant": "#c6c6cd",
+              "on-primary-fixed-variant": "#3f465c",
+              "surface-variant": "#2a3548",
+              "outline-variant": "#45464d",
+              "primary-fixed": "#dae2fd",
+              "surface-container": "#152031",
+              "on-tertiary": "#640039",
+              "surface-dim": "#081425",
+              "outline": "#909097",
+              "surface-container-lowest": "#040e1f",
+              "error": "#ffb4ab",
+              "on-secondary-fixed": "#001e2c",
+              "tertiary": "#ffb0cd",
+              "surface": "#081425",
+              "surface-bright": "#2f3a4c",
+              "surface-container-high": "#1f2a3c",
+              "on-secondary-container": "#00374d",
+              "secondary-container": "#00a6e0",
+              "on-background": "#d8e3fb",
+              "on-primary": "#283044",
+              "on-error-container": "#ffdad6",
+              "inverse-surface": "#d8e3fb",
+              "on-secondary-fixed-variant": "#004c69",
+              "on-secondary": "#00354a",
+              "primary-fixed-dim": "#bec6e0",
+              "surface-container-low": "#111c2d",
+              "error-container": "#93000a",
+              "on-tertiary-fixed-variant": "#8c0053",
+              "primary-container": "#0f172a",
+              "inverse-primary": "#565e74",
+              "on-tertiary-container": "#e24091"
+            },
+            "borderRadius": {
+              "DEFAULT": "1rem",
+              "lg": "2rem",
+              "xl": "3rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "margin": "16px",
+              "space-md": "16px",
+              "gutter": "16px",
+              "space-xs": "4px",
+              "space-xl": "32px",
+              "space-sm": "8px",
+              "space-lg": "24px"
+            },
+            "fontFamily": {
+              "label-md": ["Plus Jakarta Sans"],
+              "body-md": ["Plus Jakarta Sans"],
+              "body-lg": ["Plus Jakarta Sans"],
+              "label-lg": ["Plus Jakarta Sans"],
+              "headline-lg": ["Space Grotesk"],
+              "label-sm": ["Plus Jakarta Sans"],
+              "headline-md": ["Space Grotesk"],
+              "body-sm": ["Plus Jakarta Sans"],
+              "headline-sm": ["Space Grotesk"]
+            },
+            "fontSize": {
+              "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+              "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+              "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+              "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+              "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+              "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+              "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+              "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+              "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(21, 32, 49, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card {
+            background: rgba(42, 53, 72, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .liquid-glow {
+            box-shadow: 0 0 15px currentColor;
+        }
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 0.4; }
+        }
+        .animate-blob {
+            animation: pulse-slow 8s infinite ease-in-out;
+        }
+        .tube-shake {
+            animation: shake 0.3s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col items-center justify-start select-none overflow-x-hidden relative">
+<!-- Background Ambient Blobs -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-secondary/20 blur-3xl animate-blob"></div>
+<div class="absolute top-1/3 -right-20 w-96 h-96 rounded-full bg-tertiary/15 blur-3xl animate-blob" style="animation-delay: 3s;"></div>
+<div class="absolute -bottom-20 left-1/4 w-80 h-80 rounded-full bg-primary/15 blur-3xl animate-blob" style="animation-delay: 5s;"></div>
+</div>
+<!-- App Container -->
+<div class="w-full max-w-md min-h-screen flex flex-col relative z-10 pb-20 shadow-2xl">
+<!-- Top App Bar -->
+<header class="w-full bg-surface dark:bg-surface-dim flex justify-between items-center px-margin py-space-sm sticky top-0 z-40 transition-all" id="top-app-bar">
+<button class="text-primary dark:text-primary-fixed p-2 rounded-full hover:bg-surface-bright transition-colors active:scale-95" id="nav-back-btn" onclick="goHome()">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm text-primary dark:text-primary-fixed tracking-tight" id="app-bar-title">TUBE MIXER</h1>
+<button class="text-primary dark:text-primary-fixed p-2 rounded-full hover:bg-surface-bright transition-colors active:scale-95" onclick="openSettings()">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<!-- Main Dynamic Viewport -->
+<main class="flex-1 flex flex-col px-margin py-space-md w-full relative" id="main-content">
+<!-- VIEW 1: HOME SCREEN -->
+<div class="flex flex-col flex-1 space-y-space-lg animate-fadeIn" id="view-home">
+<!-- Currency Bar -->
+<div class="glass-panel rounded-full p-2 px-space-md flex justify-between items-center shadow-lg">
+<div class="flex items-center space-x-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+</div>
+<span class="font-headline-sm text-sm" id="coin-count">1,250</span>
+</div>
+<div class="flex items-center space-x-space-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-headline-sm text-sm" id="star-count">48 / 300</span>
+</div>
+</div>
+<!-- Hero Branding Card -->
+<div class="glass-card rounded-xl p-6 flex flex-col items-center text-center relative overflow-hidden shadow-2xl">
+<div class="absolute inset-0 bg-gradient-to-b from-secondary/10 to-transparent pointer-events-none"></div>
+<div class="w-20 h-20 rounded-full bg-surface-container-high flex items-center justify-center mb-space-md border border-outline-variant/30 shadow-inner">
+<span class="material-symbols-outlined text-4xl text-secondary animate-bounce" style="font-variation-settings: 'FILL' 1;">science</span>
+</div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface mb-space-xs">TUBE MIXER</h2>
+<p class="text-on-surface-variant text-body-sm mb-space-lg">Separate. Sort. Master.</p>
+<button class="w-full py-4 rounded-full bg-secondary-container text-on-secondary-container font-headline-sm flex items-center justify-center space-x-space-sm shadow-lg hover:opacity-90 active:scale-95 transition-all" onclick="startLevel(currentLevel)">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span>PLAY LEVEL <span id="current-level-badge">1</span></span>
+</button>
+</div>
+<!-- Quick Navigation Grid -->
+<div class="grid grid-cols-2 gap-space-md">
+<button class="glass-card p-4 rounded-xl flex flex-col items-start justify-between hover:bg-surface-bright transition-all active:scale-95 text-left group" onclick="switchView('levels')">
+<div class="w-10 h-10 rounded-full bg-primary-container text-primary flex items-center justify-center mb-space-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-on-surface">Level Map</h3>
+<p class="text-body-sm text-on-surface-variant">100 Lab Stages</p>
+</div>
+</button>
+<button class="glass-card p-4 rounded-xl flex flex-col items-start justify-between hover:bg-surface-bright transition-all active:scale-95 text-left group" onclick="openDailyChallenge()">
+<div class="w-10 h-10 rounded-full bg-tertiary-container text-tertiary-container flex items-center justify-center mb-space-md group-hover:scale-110 transition-transform" style="background: rgba(255,176,205,0.2); color: #ffb0cd;">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-on-surface">Daily Test</h3>
+<p class="text-body-sm text-on-surface-variant">Bonus Rewards</p>
+</div>
+</button>
+<button class="glass-card p-4 rounded-xl flex flex-col items-start justify-between hover:bg-surface-bright transition-all active:scale-95 text-left group" onclick="openAchievements()">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest text-secondary flex items-center justify-center mb-space-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-on-surface">Achievements</h3>
+<p class="text-body-sm text-on-surface-variant">Badges & Perks</p>
+</div>
+</button>
+<button class="glass-card p-4 rounded-xl flex flex-col items-start justify-between hover:bg-surface-bright transition-all active:scale-95 text-left group" onclick="openSettings()">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center mb-space-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">tune</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-on-surface">Lab Settings</h3>
+<p class="text-body-sm text-on-surface-variant">Skins & Audio</p>
+</div>
+</button>
+</div>
+</div>
+<!-- VIEW 2: LEVEL MAP SCREEN -->
+<div class="hidden flex-col flex-1 space-y-space-md animate-fadeIn" id="view-levels">
+<div class="flex justify-between items-center">
+<h2 class="text-headline-md font-headline-md text-on-surface">Select Experiment</h2>
+<span class="text-body-sm text-on-surface-variant">Progress: 12 / 100</span>
+</div>
+<div class="glass-card rounded-xl p-4 flex-1 overflow-y-auto max-h-[574px] hide-scrollbar grid grid-cols-4 gap-space-md content-start" id="level-grid">
+<!-- Injected via JS -->
+</div>
+</div>
+<!-- VIEW 3: GAMEPLAY SCREEN -->
+<div class="hidden flex-col flex-1 justify-between items-center animate-fadeIn" id="view-game">
+<!-- HUD Top Bar -->
+<div class="w-full flex justify-between items-center glass-panel px-space-md py-space-sm rounded-xl mb-space-md">
+<div class="flex flex-col">
+<span class="text-label-sm text-on-surface-variant">EXPERIMENT</span>
+<span class="font-headline-sm text-secondary" id="game-level-title">Level 1</span>
+</div>
+<div class="flex items-center space-x-space-md">
+<div class="flex flex-col items-center">
+<span class="text-label-sm text-on-surface-variant">MOVES</span>
+<span class="font-headline-sm text-on-surface" id="move-counter">0</span>
+</div>
+<div class="flex space-x-1" id="hud-stars">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+<!-- Tubes Canvas Arena -->
+<div class="flex-1 w-full flex flex-wrap justify-center items-center gap-4 py-space-lg relative" id="tubes-container">
+<!-- Tubes rendered dynamically -->
+</div>
+<!-- Game Controls Bar -->
+<div class="w-full flex justify-around items-center glass-panel p-3 rounded-full mt-space-md shadow-lg">
+<button class="flex flex-col items-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-transform p-2" onclick="undoMove()">
+<span class="material-symbols-outlined">undo</span>
+<span class="text-label-sm">Undo</span>
+</button>
+<button class="flex flex-col items-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-transform p-2" onclick="restartLevel()">
+<span class="material-symbols-outlined">refresh</span>
+<span class="text-label-sm">Restart</span>
+</button>
+<button class="flex flex-col items-center text-secondary hover:opacity-80 active:scale-95 transition-transform p-2" onclick="useHint()">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<span class="text-label-sm">Hint</span>
+</button>
+</div>
+</div>
+<!-- VIEW 4: ACHIEVEMENTS SCREEN -->
+<div class="hidden flex-col flex-1 space-y-space-md animate-fadeIn" id="view-achievements">
+<h2 class="text-headline-md font-headline-md text-on-surface">Lab Achievements</h2>
+<div class="flex-1 overflow-y-auto max-h-[618px] space-y-space-sm hide-scrollbar" id="achievements-list">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- VIEW 5: SETTINGS & CUSTOMIZATION SCREEN -->
+<div class="hidden flex-col flex-1 space-y-space-md animate-fadeIn overflow-y-auto max-h-[663px] hide-scrollbar pb-10" id="view-settings">
+<h2 class="text-headline-md font-headline-md text-on-surface">Settings & Lab Skins</h2>
+<div class="glass-card rounded-xl p-4 space-y-space-md">
+<h3 class="text-headline-sm text-secondary">Audio & Haptics</h3>
+<div class="flex justify-between items-center">
+<span>Sound Effects</span>
+<input checked="" class="w-6 h-6 rounded bg-surface-container border-outline text-secondary focus:ring-0 cursor-pointer" id="setting-sound" onchange="toggleAudio()" type="checkbox"/>
+</div>
+<div class="flex justify-between items-center">
+<span>Background Music</span>
+<input checked="" class="w-6 h-6 rounded bg-surface-container border-outline text-secondary focus:ring-0 cursor-pointer" id="setting-music" onchange="toggleMusic()" type="checkbox"/>
+</div>
+<div class="flex justify-between items-center">
+<span>Vibration Feedback</span>
+<input checked="" class="w-6 h-6 rounded bg-surface-container border-outline text-secondary focus:ring-0 cursor-pointer" id="setting-vibrate" onchange="toggleVibrate()" type="checkbox"/>
+</div>
+</div>
+<div class="glass-card rounded-xl p-4 space-y-space-md">
+<h3 class="text-headline-sm text-secondary">Lab Environment Theme</h3>
+<div class="grid grid-cols-2 gap-space-sm">
+<button class="p-3 rounded-xl border border-secondary bg-surface-container text-left text-sm font-bold" onclick="setTheme('Classic Lab')">Classic Lab</button>
+<button class="p-3 rounded-xl border border-outline/30 bg-surface-container text-left text-sm font-bold" onclick="setTheme('Neon')">Neon Cyber</button>
+<button class="p-3 rounded-xl border border-outline/30 bg-surface-container text-left text-sm font-bold" onclick="setTheme('Ocean')">Deep Ocean</button>
+<button class="p-3 rounded-xl border border-outline/30 bg-surface-container text-left text-sm font-bold" onclick="setTheme('Galaxy')">Galaxy Nova</button>
+</div>
+</div>
+<div class="glass-card rounded-xl p-4 space-y-space-md">
+<h3 class="text-headline-sm text-secondary">Test Tube Skins</h3>
+<div class="grid grid-cols-3 gap-space-sm">
+<button class="p-3 rounded-xl border border-secondary bg-surface-container text-center text-xs font-bold" onclick="setTubeSkin('glass')">Crystal Glass</button>
+<button class="p-3 rounded-xl border border-outline/30 bg-surface-container text-center text-xs font-bold" onclick="setTubeSkin('metal')">Titanium</button>
+<button class="p-3 rounded-xl border border-outline/30 bg-surface-container text-center text-xs font-bold" onclick="setTubeSkin('neon')">Neon Rim</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile Destination Shell) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter py-space-sm bg-surface-container dark:bg-surface-container-lowest shadow-lg" id="bottom-nav-bar">
+<button class="flex flex-col items-center justify-center text-on-surface-variant py-space-xs hover:text-on-surface transition-colors" id="nav-btn-Puzzles" onclick="switchView('home')">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-label-sm">Puzzles</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant py-space-xs hover:text-on-surface transition-colors" id="nav-btn-Lab" onclick="switchView('levels')">
+<span class="material-symbols-outlined">science</span>
+<span class="text-label-sm">Lab</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant py-space-xs hover:text-on-surface transition-colors" id="nav-btn-Rank" onclick="openAchievements()">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="text-label-sm">Rank</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant py-space-xs hover:text-on-surface transition-colors" id="nav-btn-Profile" onclick="openSettings()">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm">Profile</span>
+</button>
+</nav>
+<!-- WIN MODAL -->
+<div class="fixed inset-0 bg-background/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-margin animate-fadeIn" id="win-modal">
+<div class="glass-panel w-full max-w-sm rounded-xl p-6 flex flex-col items-center text-center space-y-space-md shadow-2xl border border-secondary/30">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<h3 class="text-headline-lg font-headline-lg text-on-surface">Experiment Success!</h3>
+<div class="flex space-x-space-sm" id="win-stars">
+<span class="material-symbols-outlined text-tertiary text-2xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-tertiary text-2xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-tertiary text-2xl" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="flex justify-around w-full py-2 bg-surface-container/50 rounded-xl">
+<div>
+<span class="text-label-sm text-on-surface-variant">REWARD</span>
+<p class="font-headline-sm text-secondary">+100 Coins</p>
+</div>
+<div>
+<span class="text-label-sm text-on-surface-variant">MOVES</span>
+<p class="font-headline-sm text-on-surface" id="win-moves">14</p>
+</div>
+</div>
+<div class="flex flex-col w-full space-y-space-sm pt-space-sm">
+<button class="w-full py-3 rounded-full bg-secondary-container text-on-secondary-container font-headline-sm shadow-lg active:scale-95 transition-transform" onclick="nextLevel()">NEXT LEVEL</button>
+<button class="w-full py-3 rounded-full glass-card text-on-surface font-headline-sm active:scale-95 transition-transform" onclick="startLevel(currentLevel)">REPLAY</button>
+<button class="w-full py-3 rounded-full text-on-surface-variant text-body-sm hover:text-on-surface" onclick="goHome()">Main Menu</button>
+</div>
+</div>
+</div>
+</div>
+<!-- AUDIO & GAMEPLAY ENGINE SCRIPT -->
+<script>
+        // Colors palette mapped to Tailwind classes & hex values
+        const COLOR_MAP = {
+            'red': { bg: 'bg-red-500', hex: '#ef4444', name: 'Red' },
+            'blue': { bg: 'bg-blue-500', hex: '#3b82f6', name: 'Blue' },
+            'green': { bg: 'bg-emerald-500', hex: '#10b981', name: 'Green' },
+            'yellow': { bg: 'bg-amber-400', hex: '#fbbf24', name: 'Yellow' },
+            'orange': { bg: 'bg-orange-500', hex: '#f97316', name: 'Orange' },
+            'purple': { bg: 'bg-purple-500', hex: '#a855f7', name: 'Purple' },
+            'pink': { bg: 'bg-pink-500', hex: '#ec4899', name: 'Pink' },
+            'cyan': { bg: 'bg-cyan-400', hex: '#22d3ee', name: 'Cyan' }
+        };
+
+        const AVAILABLE_COLORS = Object.keys(COLOR_MAP);
+
+        // State Management
+        let gameState = {
+            coins: 1250,
+            stars: 48,
+            sound: true,
+            music: true,
+            vibrate: true,
+            theme: 'Classic Lab',
+            tubeSkin: 'glass',
+            unlockedLevel: 12
+        };
+
+        let currentLevel = 1;
+        let tubes = [];
+        let historyStack = [];
+        let selectedTubeIndex = null;
+        let moveCount = 0;
+        let activeHint = null;
+
+        // Web Audio API Synthesizer
+        let audioCtx = null;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            if (!gameState.sound) return;
+            initAudio();
+            if (!audioCtx) return;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'select') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(400, now);
+                osc.frequency.exponentialRampToValueAtTime(600, now + 0.1);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.linearRampToValueAtTime(0.01, now + 0.1);
+                osc.start(now);
+                osc.stop(now + 0.1);
+            } else if (type === 'pour') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(300, now);
+                osc.frequency.linearRampToValueAtTime(200, now + 0.2);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.linearRampToValueAtTime(0.01, now + 0.2);
+                osc.start(now);
+                osc.stop(now + 0.2);
+            } else if (type === 'error') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, now);
+                osc.frequency.setValueAtTime(100, now + 0.1);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.linearRampToValueAtTime(0.01, now + 0.2);
+                osc.start(now);
+                osc.stop(now + 0.2);
+            } else if (type === 'win') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, now); // C5
+                osc.frequency.setValueAtTime(659.25, now + 0.15); // E5
+                osc.frequency.setValueAtTime(783.99, now + 0.3); // G5
+                osc.frequency.setValueAtTime(1046.50, now + 0.45); // C6
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.linearRampToValueAtTime(0.01, now + 0.7);
+                osc.start(now);
+                osc.stop(now + 0.7);
+            }
+        }
+
+        // Persistence
+        function saveProgress() {
+            localStorage.setItem('tube_mixer_state', JSON.stringify(gameState));
+            localStorage.setItem('tube_mixer_level', currentLevel);
+        }
+
+        function loadProgress() {
+            const savedState = localStorage.getItem('tube_mixer_state');
+            if (savedState) gameState = JSON.parse(savedState);
+            const savedLevel = localStorage.getItem('tube_mixer_level');
+            if (savedLevel) currentLevel = parseInt(savedLevel);
+            updateUIState();
+        }
+
+        function updateUIState() {
+            document.getElementById('coin-count').innerText = gameState.coins.toLocaleString();
+            document.getElementById('star-count').innerText = `${gameState.stars} / 300`;
+            document.getElementById('current-level-badge').innerText = currentLevel;
+            document.getElementById('setting-sound').checked = gameState.sound;
+            document.getElementById('setting-music').checked = gameState.music;
+            document.getElementById('setting-vibrate').checked = gameState.vibrate;
+        }
+
+        // View Router
+        function switchView(viewName) {
+            const views = ['home', 'levels', 'game', 'achievements', 'settings'];
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) el.classList.add('hidden');
+            });
+
+            const activeEl = document.getElementById(`view-${viewName}`);
+            if (activeEl) {
+                activeEl.classList.remove('hidden');
+                activeEl.classList.add('flex');
+            }
+
+            // Update Bottom Nav Active Styling
+            const navButtons = {
+                'home': 'Puzzles',
+                'levels': 'Lab',
+                'achievements': 'Rank',
+                'settings': 'Profile',
+                'game': 'Lab'
+            };
+
+            const activeNavLabel = navButtons[viewName];
+            ['Puzzles', 'Lab', 'Rank', 'Profile'].forEach(label => {
+                const btn = document.getElementById(`nav-btn-${label}`);
+                if (!btn) return;
+                if (label === activeNavLabel) {
+                    btn.className = "flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-space-md py-space-xs transition-all";
+                } else {
+                    btn.className = "flex flex-col items-center justify-center text-on-surface-variant py-space-xs hover:text-on-surface transition-colors";
+                }
+            });
+
+            // Adjust Top Bar
+            const backBtn = document.getElementById('nav-back-btn');
+            if (viewName === 'home') {
+                backBtn.style.visibility = 'hidden';
+                document.getElementById('app-bar-title').innerText = 'TUBE MIXER';
+            } else {
+                backBtn.style.visibility = 'visible';
+                document.getElementById('app-bar-title').innerText = viewName.toUpperCase();
+            }
+
+            if (viewName === 'levels') renderLevelMap();
+            if (viewName === 'achievements') renderAchievements();
+        }
+
+        function goHome() {
+            document.getElementById('win-modal').classList.add('hidden');
+            switchView('home');
+        }
+
+        // Level Map Generator
+        function renderLevelMap() {
+            const grid = document.getElementById('level-grid');
+            grid.innerHTML = '';
+            for (let i = 1; i <= 100; i++) {
+                const unlocked = i <= gameState.unlockedLevel;
+                const btn = document.createElement('button');
+                btn.className = `aspect-square rounded-xl flex flex-col items-center justify-center font-headline-sm transition-all ${
+                    unlocked 
+                        ? 'bg-surface-container-high border border-outline/30 text-on-surface hover:border-secondary active:scale-95' 
+                        : 'bg-surface-container-lowest text-outline opacity-40 cursor-not-allowed'
+                }`;
+                btn.innerHTML = `<span>${i}</span>`;
+                if (unlocked) {
+                    btn.onclick = () => startLevel(i);
+                    const starsContainer = document.createElement('div');
+                    starsContainer.className = 'flex space-x-0.5 mt-1';
+                    starsContainer.innerHTML = `<span class="material-symbols-outlined text-[10px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>`;
+                    btn.appendChild(starsContainer);
+                } else {
+                    const lockIcon = document.createElement('span');
+                    lockIcon.className = 'material-symbols-outlined text-xs mt-1';
+                    lockIcon.innerText = 'lock';
+                    btn.appendChild(lockIcon);
+                }
+                grid.appendChild(btn);
+            }
+        }
+
+        // Gameplay Engine
+        function startLevel(lvl) {
+            currentLevel = lvl;
+            moveCount = 0;
+            historyStack = [];
+            selectedTubeIndex = null;
+            activeHint = null;
+            
+            document.getElementById('game-level-title').innerText = `Level ${lvl}`;
+            document.getElementById('move-counter').innerText = '0';
+            
+            generatePuzzleLayout(lvl);
+            switchView('game');
+            renderTubes();
+        }
+
+        function generatePuzzleLayout(lvl) {
+            // Determine color count based on level difficulty
+            let colorCount = Math.min(3 + Math.floor(lvl / 10), 8);
+            let emptyTubesCount = lvl > 50 ? 1 : 2;
+            let totalTubes = colorCount + emptyTubesCount;
+
+            let colorPool = [];
+            for (let i = 0; i < colorCount; i++) {
+                let colorKey = AVAILABLE_COLORS[i];
+                for (let j = 0; j < 4; j++) colorPool.push(colorKey);
+            }
+
+            // Shuffle pool
+            colorPool.sort(() => Math.random() - 0.5);
+
+            tubes = [];
+            for (let i = 0; i < colorCount; i++) {
+                tubes.push(colorPool.slice(i * 4, (i + 1) * 4));
+            }
+            for (let i = 0; i < emptyTubesCount; i++) {
+                tubes.push([]);
+            }
+        }
+
+        function renderTubes() {
+            const container = document.getElementById('tubes-container');
+            container.innerHTML = '';
+
+            tubes.forEach((tube, index) => {
+                const tubeEl = document.createElement('div');
+                let isSelected = selectedTubeIndex === index;
+                let isHintSource = activeHint && activeHint.from === index;
+                let isHintDest = activeHint && activeHint.to === index;
+
+                tubeEl.className = `w-14 h-48 rounded-b-2xl border-2 flex flex-col-reverse p-1.5 cursor-pointer transition-all duration-200 relative ${
+                    isSelected ? 'border-secondary -translate-y-3 shadow-lg shadow-secondary/20' : 
+                    isHintSource ? 'border-tertiary animate-pulse' :
+                    isHintDest ? 'border-secondary animate-pulse' :
+                    'border-outline/40 bg-surface-container/30 hover:border-outline'
+                }`;
+                tubeEl.onclick = () => handleTubeClick(index);
+
+                // Render 4 liquid slots per tube
+                for (let slot = 0; slot < 4; slot++) {
+                    const colorKey = tube[slot];
+                    const slotEl = document.createElement('div');
+                    slotEl.className = 'w-full h-10 rounded-lg transition-all duration-300 my-0.5';
+                    if (colorKey && COLOR_MAP[colorKey]) {
+                        slotEl.classList.add(COLOR_MAP[colorKey].bg);
+                        slotEl.style.boxShadow = `inset 0 2px 4px rgba(255,255,255,0.3), 0 0 10px ${COLOR_MAP[colorKey].hex}`;
+                    } else {
+                        slotEl.style.background = 'transparent';
+                    }
+                    tubeEl.appendChild(slotEl);
+                }
+
+                container.appendChild(tubeEl);
+            });
+        }
+
+        function handleTubeClick(index) {
+            playSound('select');
+            if (gameState.vibrate && navigator.vibrate) navigator.vibrate(20);
+
+            if (selectedTubeIndex === null) {
+                if (tubes[index].length === 0) return; // Cannot select empty tube
+                selectedTubeIndex = index;
+            } else if (selectedTubeIndex === index) {
+                selectedTubeIndex = null; // Deselect
+            } else {
+                // Attempt Pouring
+                executeMove(selectedTubeIndex, index);
+                selectedTubeIndex = null;
+            }
+            renderTubes();
+        }
+
+        function executeMove(from, to) {
+            if (tubes[from].length === 0) return;
+
+            const sourceTube = tubes[from];
+            const destTube = tubes[to];
+
+            const colorToMove = sourceTube[sourceTube.length - 1];
+
+            // Check if destination can accept color
+            if (destTube.length >= 4) {
+                triggerErrorShake(to);
+                return;
+            }
+            if (destTube.length > 0 && destTube[destTube.length - 1] !== colorToMove) {
+                triggerErrorShake(to);
+                return;
+            }
+
+            // Save state for undo
+            historyStack.push(JSON.parse(JSON.stringify(tubes)));
+
+            // Calculate continuous blocks to pour
+            let countToMove = 0;
+            for (let i = sourceTube.length - 1; i >= 0; i--) {
+                if (sourceTube[i] === colorToMove) countToMove++;
+                else break;
+            }
+
+            let spaceInDest = 4 - destTube.length;
+            let actualMoveCount = Math.min(countToMove, spaceInDest);
+
+            // Execute transfer
+            for (let i = 0; i < actualMoveCount; i++) {
+                destTube.push(sourceTube.pop());
+            }
+
+            moveCount++;
+            document.getElementById('move-counter').innerText = moveCount;
+            playSound('pour');
+            activeHint = null;
+
+            checkWinCondition();
+        }
+
+        function triggerErrorShake(index) {
+            playSound('error');
+            if (gameState.vibrate && navigator.vibrate) navigator.vibrate(50);
+            const container = document.getElementById('tubes-container');
+            const tubeEl = container.children[index];
+            if (tubeEl) {
+                tubeEl.classList.add('tube-shake');
+                setTimeout(() => tubeEl.classList.remove('tube-shake'), 300);
+            }
+        }
+
+        function undoMove() {
+            if (historyStack.length === 0) return;
+            tubes = historyStack.pop();
+            moveCount = Math.max(0, moveCount - 1);
+            document.getElementById('move-counter').innerText = moveCount;
+            selectedTubeIndex = null;
+            activeHint = null;
+            playSound('select');
+            renderTubes();
+        }
+
+        function restartLevel() {
+            startLevel(currentLevel);
+        }
+
+        function useHint() {
+            // Find a valid move
+            for (let i = 0; i < tubes.length; i++) {
+                if (tubes[i].length === 0) continue;
+                let topColor = tubes[i][tubes[i].length - 1];
+                for (let j = 0; j < tubes.length; j++) {
+                    if (i === j) continue;
+                    if (tubes[j].length === 0 || (tubes[j].length < 4 && tubes[j][tubes[j].length - 1] === topColor)) {
+                        activeHint = { from: i, to: j };
+                        renderTubes();
+                        playSound('select');
+                        return;
+                    }
+                }
+            }
+        }
+
+        function checkWinCondition() {
+            let won = true;
+            tubes.forEach(tube => {
+                if (tube.length === 0) return;
+                if (tube.length !== 4) {
+                    won = false;
+                    return;
+                }
+                let firstColor = tube[0];
+                for (let i = 1; i < 4; i++) {
+                    if (tube[i] !== firstColor) won = false;
+                }
+            });
+
+            if (won) {
+                playSound('win');
+                if (gameState.vibrate && navigator.vibrate) navigator.vibrate([100, 50, 100]);
+                document.getElementById('win-moves').innerText = moveCount;
+                document.getElementById('win-modal').classList.remove('hidden');
+                if (currentLevel >= gameState.unlockedLevel && currentLevel < 100) {
+                    gameState.unlockedLevel = currentLevel + 1;
+                }
+                gameState.coins += 100;
+                gameState.stars = Math.min(300, gameState.stars + 3);
+                saveProgress();
+                updateUIState();
+            }
+        }
+
+        function nextLevel() {
+            document.getElementById('win-modal').classList.add('hidden');
+            if (currentLevel < 100) {
+                startLevel(currentLevel + 1);
+            } else {
+                switchView('home');
+            }
+        }
+
+        // Achievements Data & Renderer
+        const achievementsData = [
+            { title: "First Solution", desc: "Complete your very first sorted test tube.", progress: "1 / 1", unlocked: true },
+            { title: "Master Chemist", desc: "Successfully sort 50 experiment levels.", progress: "12 / 50", unlocked: false },
+            { title: "Liquid Perfection", desc: "Complete a level without using any undo actions.", progress: "4 / 10", unlocked: false },
+            { title: "Daily Scholar", desc: "Complete 7 daily challenges in a row.", progress: "2 / 7", unlocked: false }
+        ];
+
+        function renderAchievements() {
+            const list = document.getElementById('achievements-list');
+            list.innerHTML = '';
+            achievementsData.forEach(ach => {
+                const item = document.createElement('div');
+                item.className = 'glass-card rounded-xl p-4 flex justify-between items-center';
+                item.innerHTML = `
+                    <div class="flex items-center space-x-space-md">
+                        <div class="w-12 h-12 rounded-full ${ach.unlocked ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container text-outline'} flex items-center justify-center">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">${ach.unlocked ? 'military_tech' : 'lock'}</span>
+                        </div>
+                        <div>
+                            <h4 class="font-headline-sm text-on-surface">${ach.title}</h4>
+                            <p class="text-body-sm text-on-surface-variant">${ach.desc}</p>
+                        </div>
+                    </div>
+                    <span class="text-label-sm text-secondary">${ach.progress}</span>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        // Settings Handlers
+        function toggleAudio() { gameState.sound = document.getElementById('setting-sound').checked; saveProgress(); }
+        function toggleMusic() { gameState.music = document.getElementById('setting-music').checked; saveProgress(); }
+        function toggleVibrate() { gameState.vibrate = document.getElementById('setting-vibrate').checked; saveProgress(); }
+        function setTheme(theme) { gameState.theme = theme; saveProgress(); }
+        function setTubeSkin(skin) { gameState.tubeSkin = skin; saveProgress(); }
+
+        function openSettings() { switchView('settings'); }
+        function openAchievements() { switchView('achievements'); }
+        function openDailyChallenge() { startLevel(Math.floor(Math.random() * 20) + 1); }
+
+        // Initialize App on Load
+        window.onload = () => {
+            loadProgress();
+            switchView('home');
+        };
+    </script>
+</body></html>

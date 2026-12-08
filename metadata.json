@@ -1,0 +1,6 @@
+{
+  "name": "Tube Mixer",
+  "description": "Separate, sort, and master 100 liquid-sorting puzzle stages in a sleek glassmorphic lab.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

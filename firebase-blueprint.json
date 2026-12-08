@@ -1,0 +1,142 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Per-user Tube Mixer puzzle progress, currency, statistics, and lab customization preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID matching the document ID."
+        },
+        "coins": {
+          "type": "integer",
+          "description": "Player coin balance earned from completing levels and daily tests."
+        },
+        "stars": {
+          "type": "integer",
+          "description": "Total stars earned across all 100 levels (0 to 300)."
+        },
+        "unlockedLevel": {
+          "type": "integer",
+          "description": "Highest unlocked level number (1 to 100)."
+        },
+        "levelsCompletedCount": {
+          "type": "integer",
+          "description": "Total distinct experiment levels completed (0 to 100)."
+        },
+        "noUndoWins": {
+          "type": "integer",
+          "description": "Count of levels won without using Undo."
+        },
+        "dailyChallengesCompleted": {
+          "type": "integer",
+          "description": "Count of daily challenges completed."
+        },
+        "lastDailyDate": {
+          "type": "string",
+          "description": "ISO date string (YYYY-MM-DD) of the last completed daily test, or empty string."
+        },
+        "soundEnabled": {
+          "type": "boolean",
+          "description": "Whether synthesized sound effects are enabled."
+        },
+        "musicEnabled": {
+          "type": "boolean",
+          "description": "Whether ambient background audio is enabled."
+        },
+        "vibrateEnabled": {
+          "type": "boolean",
+          "description": "Whether haptic vibration feedback is enabled."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["Classic Lab", "Neon Cyber", "Deep Ocean", "Galaxy Nova"],
+          "description": "Selected lab environment theme."
+        },
+        "tubeSkin": {
+          "type": "string",
+          "enum": ["glass", "metal", "neon"],
+          "description": "Selected test tube visual skin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when user profile was initialized (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "coins",
+        "stars",
+        "unlockedLevel",
+        "levelsCompletedCount",
+        "noUndoWins",
+        "dailyChallengesCompleted",
+        "lastDailyDate",
+        "soundEnabled",
+        "musicEnabled",
+        "vibrateEnabled",
+        "theme",
+        "tubeSkin",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LevelRecord": {
+      "title": "LevelRecord",
+      "description": "Best stars and move count achieved by the player on a specific stage.",
+      "type": "object",
+      "properties": {
+        "levelNumber": {
+          "type": "integer",
+          "description": "Stage number from 1 to 100."
+        },
+        "stars": {
+          "type": "integer",
+          "description": "Best star rating earned for this level (1 to 3)."
+        },
+        "bestMoves": {
+          "type": "integer",
+          "description": "Fewest moves taken to complete this level."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when first cleared (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest improvement (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "levelNumber",
+        "stars",
+        "bestMoves",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProgress"
+      },
+      "description": "Authenticated player's cloud progress and lab preferences."
+    },
+    "/users/{userId}/levelRecords/{levelId}": {
+      "schema": {
+        "$ref": "#/entities/LevelRecord"
+      },
+      "description": "Per-level best star rating and move count for an authenticated player."
+    }
+  }
+}

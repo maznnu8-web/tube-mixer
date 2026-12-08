@@ -1,0 +1,131 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTheme(theme) {
+      return theme is string &&
+             theme.size() <= 30 &&
+             theme in ['Classic Lab', 'Neon Cyber', 'Deep Ocean', 'Galaxy Nova'];
+    }
+
+    function isValidTubeSkin(skin) {
+      return skin is string &&
+             skin.size() <= 20 &&
+             skin in ['glass', 'metal', 'neon'];
+    }
+
+    function isValidUserProgress(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.coins is int && data.coins >= 0 && data.coins <= 100000000 &&
+             data.stars is int && data.stars >= 0 && data.stars <= 300 &&
+             data.unlockedLevel is int && data.unlockedLevel >= 1 && data.unlockedLevel <= 100 &&
+             data.levelsCompletedCount is int && data.levelsCompletedCount >= 0 && data.levelsCompletedCount <= 100 &&
+             data.noUndoWins is int && data.noUndoWins >= 0 && data.noUndoWins <= 100000 &&
+             data.dailyChallengesCompleted is int && data.dailyChallengesCompleted >= 0 && data.dailyChallengesCompleted <= 100000 &&
+             data.lastDailyDate is string && data.lastDailyDate.size() <= 20 &&
+             data.soundEnabled is bool &&
+             data.musicEnabled is bool &&
+             data.vibrateEnabled is bool &&
+             isValidTheme(data.theme) &&
+             isValidTubeSkin(data.tubeSkin);
+    }
+
+    function isValidLevelRecord(data) {
+      return data.levelNumber is int && data.levelNumber >= 1 && data.levelNumber <= 100 &&
+             data.stars is int && data.stars >= 1 && data.stars <= 3 &&
+             data.bestMoves is int && data.bestMoves >= 1 && data.bestMoves <= 10000;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId) &&
+                       isOwner(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'coins', 'stars', 'unlockedLevel', 'levelsCompletedCount',
+                         'noUndoWins', 'dailyChallengesCompleted', 'lastDailyDate',
+                         'soundEnabled', 'musicEnabled', 'vibrateEnabled',
+                         'theme', 'tubeSkin', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'coins', 'stars', 'unlockedLevel', 'levelsCompletedCount',
+                         'noUndoWins', 'dailyChallengesCompleted', 'lastDailyDate',
+                         'soundEnabled', 'musicEnabled', 'vibrateEnabled',
+                         'theme', 'tubeSkin', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       isValidUserProgress(incoming(), userId);
+
+      allow update: if isValidId(userId) &&
+                       isOwner(userId) &&
+                       isValidUserProgress(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time && (
+                         // Action: Update settings/customization
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'soundEnabled', 'musicEnabled', 'vibrateEnabled', 'theme', 'tubeSkin', 'updatedAt'
+                         ]) ||
+                         // Action: Record level or daily challenge completion progress
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'coins', 'stars', 'unlockedLevel', 'levelsCompletedCount',
+                           'noUndoWins', 'dailyChallengesCompleted', 'lastDailyDate', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      match /levelRecords/{levelId} {
+        allow get: if isValidId(userId) && isValidId(levelId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId);
+
+        allow create: if isValidId(userId) &&
+                         isValidId(levelId) &&
+                         isOwner(userId) &&
+                         incoming().keys().hasAll(['levelNumber', 'stars', 'bestMoves', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['levelNumber', 'stars', 'bestMoves', 'createdAt', 'updatedAt']) &&
+                         incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         isValidLevelRecord(incoming());
+
+        allow update: if isValidId(userId) &&
+                         isValidId(levelId) &&
+                         isOwner(userId) &&
+                         isValidLevelRecord(incoming()) &&
+                         incoming().levelNumber == existing().levelNumber &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['stars', 'bestMoves', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && isValidId(levelId) && isOwner(userId);
+      }
+    }
+  }
+}
